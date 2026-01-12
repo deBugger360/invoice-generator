@@ -111,9 +111,31 @@ document.getElementById('client-name').addEventListener('input', e => state.clie
 document.getElementById('client-address').addEventListener('input', e => state.client = {...state.client, address: e.target.value});
 
 // 4. Logo & Color
-document.getElementById('logo-input').addEventListener('change', async e => {
-    state.sender = {...state.sender, logo: await compressImage(e.target.files[0])};
+// 1. Better Logo Upload Listener
+const logoInput = document.getElementById('logo-input');
+
+logoInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    try {
+        // Change button state to show "Processing..."
+        logoInput.disabled = true;
+        
+        const compressedBase64 = await compressImage(file);
+        
+        // Update state (This triggers Proxy -> Storage -> RenderPreview)
+        state.sender = { ...state.sender, logo: compressedBase64 };
+        
+        alert("Logo uploaded successfully!");
+    } catch (error) {
+        console.error(error);
+        alert("Error: " + error);
+    } finally {
+        logoInput.disabled = false;
+    }
 });
+
 document.getElementById('color-picker').addEventListener('input', e => state.primaryColor = e.target.value);
 
 // 5. Line Item Management (Event Delegation)
