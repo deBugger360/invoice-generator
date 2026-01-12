@@ -71,10 +71,10 @@ const renderPreview = (data) => {
                 ${data.items.map(item => `
                     <tr class="border-b border-slate-50 text-sm">
                         <td class="py-4 text-slate-700">${item.desc || 'New Service'}</td>
-                        <td class="py-4 text-center text-slate-600">${item.qty}</td>
+                        <td class="py-4 text-center text-slate-600">${formatCurrency(item.rate, data.currency)}</td>
                         <td class="py-4 text-right text-slate-600">$${item.rate.toLocaleString()}</td>
                        <td class="py-4 text-right font-bold text-slate-800">
-                        ${formatCurrency(item.qty * item.rate, data.currency)}</td>
+                        ${formatCurrency(item.qty * item.rate, data.currency)}
                     </tr>
                 `).join('')}
             </tbody>
