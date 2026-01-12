@@ -2,7 +2,7 @@
 
 **ProInvoice** is a lightweight, fully client-side invoice generation tool built with modern Vanilla JavaScript. Designed for freelancers and small businesses, it offers a professional, "What You See Is What You Get" (WYSIWYG) experience without the need for a backend, ensuring total data privacy.
 
-[Live Demo on GitHub Pages](https://yourusername.github.io/pro-invoice/) *(Update this link after deployment)*
+[Live Demo on GitHub Pages](https://debugger360.github.io/invoice-generator/)
 
 ---
 
@@ -64,11 +64,11 @@ The interface is built with **Tailwind CSS** and follows **a11y** best practices
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/yourusername/pro-invoice.git](https://github.com/yourusername/pro-invoice.git)
+    git clone [https://github.com/deBugger360/invoice-generator.git](https://github.com/deBugger360/invoice-generator.git)
     ```
 2.  **Navigate to the folder:**
     ```bash
-    cd pro-invoice
+    cd invoice-generator
     ```
 3.  **Launch the App:**
     Simply open `index.html` in any modern web browser. 
